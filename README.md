@@ -1,11 +1,33 @@
 # RRB Exams
 
-A responsive RRB NTPC preparation and mock-test website. Built as a separate project from the existing Testss repository.
+A standalone RRB NTPC practice website, kept separate from the existing `Testss` repository.
 
-## Features
-- RRB NTPC 2026 shift-wise previous-year paper library
-- CBT-style timed mock tests
-- 1 mark for correct answers and 1/3 negative marking
-- Responsive student dashboard and practice sections
+## Live website
+https://rrbexams.vercel.app
 
-Question data is being digitized from the three supplied response-sheet PDFs; image-only questions require manual review.
+## Question bank
+The three supplied English response-sheet PDFs were converted into JSON Lines datasets:
+
+| Source | Shift range in source | Extracted questions |
+|---|---:|---:|
+| Part 1 | 01–18 | 1,718 |
+| Part 2 | 19–36 | 1,748 |
+| Part 3 | 37–53 | 1,572 |
+| **Total** | **53 listed shifts** | **5,038** |
+
+The datasets are in `data/part1.jsonl`, `data/part2.jsonl`, and `data/part3.jsonl`. Each line is one question with four options, the marked answer, source PDF name, and source page.
+
+## CBT practice
+- Select Part 1, Part 2, or Part 3.
+- Choose 25, 50, 100, or all questions from the selected part.
+- Questions are shuffled for each attempt.
+- 90-minute timer, question palette, answer selection, and submit action.
+- Scoring: +1 for correct, −1/3 for incorrect, 0 for unattempted.
+
+## Data limitations
+The source PDFs were estimated to contain 5,340 questions. 5,038 text-based questions were extracted; 302 image-only, diagram-based, or otherwise unparsed questions are not in the editable bank. The extracted records have four options and an answer key, but have not been manually verified question by question. Some extracted text may retain artifacts from PDF layout. Use the original source PDFs to verify any important question or answer. The source PDFs themselves are not hosted as public downloads by this site.
+
+## Scope
+RRB NTPC content is available. RRB Group D and RRB ALP sections are placeholders for future datasets. The practice-by-subject cards are informational; the current test picker filters by PDF part, not subject.
+
+This is an independent exam-preparation resource and is not affiliated with Railway Recruitment Boards.
