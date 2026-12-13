@@ -31,3 +31,12 @@ The source PDFs were estimated to contain 5,340 questions. 5,038 text-based ques
 RRB NTPC content is available. RRB Group D and RRB ALP sections are placeholders for future datasets. The practice-by-subject cards are informational; the current test picker filters by PDF part, not subject.
 
 This is an independent exam-preparation resource and is not affiliated with Railway Recruitment Boards.
+
+
+## Subject-wise practice update (13 Dec 2026)
+- Added three subject sections: Mathematics, Reasoning, and General Awareness (including General Science).
+- Custom Test Builder supports 10, 20, 30, 40, 50, 60, 70, 80, 90, or all questions, drawing from all three available parts.
+- Added wrong-answer review with the source answer key and source PDF page reference.
+- Added a 10-question drill generator for supported quantitative question patterns. Other question types are not given fabricated drill variants.
+- Subject labels are assigned by question-text classification and should be treated as provisional; ambiguous items need manual review.
+- The PDFs contain marked correct options but no worked explanations. The review page states this instead of presenting an unverified explanation.
