@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#11172f">
+<title>Notification Admin | RRB Exams</title><link rel="stylesheet" href="/assets/css/site.css">
+<style>
+.admin-panel{max-width:700px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}
+.admin-panel label{display:block;font-weight:700;font-size:13px;margin:14px 0 6px}
+.admin-panel input,.admin-panel textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;font:inherit}
+.admin-panel textarea{min-height:110px;resize:vertical}
+#result{padding:13px;border-radius:10px;margin-top:16px;background:#f2f0ff;white-space:pre-wrap;line-height:1.5}
+#result.good{background:#e8f8f1;color:#126345}#result.bad{background:#fff0f0;color:#9d2424}
+</style></head>
+<body>
+<header class="top"><a class="brand" href="/">RRB <span>EXAMS</span></a><a href="/notifications.html" class="nav">Student notifications page</a></header>
+<section class="page-hero"><div class="wrap"><div class="eyebrow">PRIVATE ADMIN TOOL</div><h1>Send an announcement</h1><p>Broadcast a web push notification to every browser subscribed to RRB Exams.</p></div></section>
+<main class="wrap section"><section class="admin-panel">
+<p class="muted">Keep the admin token private. It is sent directly to the Supabase Edge Function and is not stored in this page.</p>
+<form id="sendForm">
+<label for="token">Admin token</label><input id="token" type="password" autocomplete="off" required>
+<label for="title">Notification title</label><input id="title" maxlength="80" required placeholder="New RRB NTPC mock test is available">
+<label for="body">Message</label><textarea id="body" maxlength="240" required placeholder="A new practice set has been added. Start your preparation."></textarea>
+<label for="url">Open this page when notification is tapped</label><input id="url" value="/test.html" maxlength="500" required>
+<div class="actions" style="margin-top:18px"><button id="sendBtn" type="submit" class="btn primary">Send notification</button><a class="btn" href="/notifications.html" style="background:#eef0f7;color:#222;text-decoration:none">View history</a></div>
+</form><div id="result" hidden></div>
+</section></main>
+<script>
+const SUPABASE_URL="https://fvocbaawmqmypctdvbla.supabase.co";
+const SUPABASE_KEY="sb_publishable_MdiOyZeAycYQnDN7lk903w_3d5xNkt2";
+document.getElementById("sendForm").addEventListener("submit",async e=>{
+ e.preventDefault();const btn=document.getElementById("sendBtn"),out=document.getElementById("result");
+ btn.disabled=true;btn.textContent="Sending…";out.hidden=false;out.className="";out.textContent="Processing subscriptions…";
+ try{
+  const response=await fetch(SUPABASE_URL+"/functions/v1/send-web-push",{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY,"x-admin-token":document.getElementById("token").value},body:JSON.stringify({title:document.getElementById("title").value,body:document.getElementById("body").value,url:document.getElementById("url").value})});
+  const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||"Notification could not be sent.");
+  out.className=data.success?"good":"";out.textContent="Sent: "+data.sent+"\nFailed: "+data.failed+"\nExpired subscriptions removed: "+data.expiredRemoved+"\n"+data.message;
+ }catch(error){out.className="bad";out.textContent=error.message||"Broadcast failed."}finally{btn.disabled=false;btn.textContent="Send notification"}
+});
+</script></body></html>
